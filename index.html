@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chakshu Adlakha - About Me Card</title>
+    <link rel="stylesheet" href="./style.css">
+
+  <style>
+    :root {
+      --blur-bg: rgba(255, 255, 255, 0.15);
+      --border-color: rgba(255, 255, 255, 0.25);
+      --shadow-s: inset 0 1px 5px #ffffff30, 0 1px 5px #00000030;
+      --accent: #74ABE2;
+      --text-light: #fff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #92949a, #2a5298);
+      overflow: hidden;
+      padding: 2rem;
+    }
+
+    /* Ambient Glow Background */
+    body::before,
+    body::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      z-index: -1;
+    }
+
+    body::before {
+      width: 30vmax;
+      height: 30vmax;
+      background: radial-gradient(circle, rgba(255,255,255,0.15) 0%, transparent 70%);
+      top: 10%;
+      left: 10%;
+    }
+
+    body::after {
+      width: 40vmax;
+      height: 40vmax;
+      background: radial-gradient(circle, rgba(0, 204, 255, 0.2) 0%, transparent 70%);
+      bottom: 10%;
+      right: 10%;
+    }
+
+    /* Card Container */
+    .card {
+      width: clamp(260px, 80vw, 360px);
+      height: clamp(360px, 80vh, 480px);
+      perspective: 1000px;
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    input[type="checkbox"] {
+      display: none;
+    }
+
+    .inner-card {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.8s ease;
+      transform-style: preserve-3d;
+      cursor: pointer;
+    }
+
+    /* Flip interactions */
+    .card:hover .inner-card {
+      transform: rotateY(180deg);
+    }
+    input:checked + .inner-card {
+      transform: rotateY(180deg);
+    }
+
+    .card-face {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      border-radius: 20px;
+      box-shadow: var(--shadow-s);
+      backdrop-filter: blur(20px);
+      background: var(--blur-bg);
+      border: 1px solid var(--border-color);
+      color: var(--text-light);
+      backface-visibility: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 2rem 1.5rem;
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+
+    /* Front */
+    .front img {
+      width:150px;
+      height: 150px;
+      border-radius: 50%;
+      border: 2px solid rgba(255,255,255,0.4);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+      margin-bottom: 1rem;
+    }
+
+    .front h2 {
+      font-size: clamp(1.2rem, 3vw, 1.6rem);
+      margin-bottom: 0.3rem;
+    }
+
+    .front p {
+      font-size: clamp(0.9rem, 2.2vw, 1rem);
+      opacity: 0.9;
+    }
+
+    /* Back */
+    .back {
+      transform: rotateY(180deg);
+    }
+
+    .back h3 {
+      font-size: clamp(1.1rem, 3vw, 1.3rem);
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+
+    .back p {
+      font-size: clamp(0.85rem, 2vw, 1rem);
+      line-height: 1.5;
+      margin-bottom: 1.2rem;
+    }
+
+    .socials {
+      display: flex;
+      gap: clamp(12px, 3vw, 20px);
+    }
+
+    .socials a {
+      font-size: clamp(1.3rem, 4vw, 1.6rem);
+      color: #fff;
+      text-decoration: none;
+      transition: 0.3s;
+      filter: drop-shadow(0 2px 5px rgba(0,0,0,0.3));
+    }
+
+    .socials a:hover {
+      color: var(--accent);
+      transform: scale(1.15);
+    }
+
+    /* Disable hover flip on touch devices */
+    @media (hover: none) and (pointer: coarse) {
+      .card:hover .inner-card {
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <label class="card">
+    <input type="checkbox" />
+    <div class="inner-card">
+      <div class="card-face front">
+        <img src="https://avatars.githubusercontent.com/u/9919?v=4" alt="Profile" />
+        <h2>Chakshu Adlakha</h2>
+        <p>💻 Beginner Web Developer</p>
+      </div>
+      <div class="card-face back">
+        <h3>About Me</h3>
+        <p>I’m Chakshu — a passionate beginner exploring HTML, CSS, and the art of crafting beautiful modern designs. 🚀</p>
+        <div class="socials">
+          <a href="https://twitter.com/" target="_blank">🐦</a>
+          <a href="https://github.com/" target="_blank">💻</a>
+          <a href="mailto:chakshu@example.com">📧</a>
+        </div>
+      </div>
+    </div>
+  </label>
+</body>
+</html>
